@@ -185,7 +185,7 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      {/* Recent transactions */}
+      {/* Transactions récentes */}
       <Card>
         <p className="section-title">Transactions récentes</p>
         {recent.length === 0 ? (

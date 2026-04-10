@@ -120,7 +120,7 @@ export default function CategoriesPage() {
           onChange={e => setSearch(e.target.value)} style={{ width: 220 }} />
       </div>
 
-      {/* Grid view */}
+      {/* Vue en grille */}
       {filtered.length === 0 ? (
         <Card><EmptyState message="Aucune catégorie" icon={<Tag size={40} />} /></Card>
       ) : (
@@ -158,7 +158,7 @@ export default function CategoriesPage() {
         </div>
       )}
 
-      {/* Form modal */}
+      {/* Fenêtre de saisie */}
       <Modal open={modal} onClose={() => setModal(false)}
         title={editItem ? 'Modifier la catégorie' : 'Nouvelle catégorie'}>
         <form onSubmit={handleSave}>

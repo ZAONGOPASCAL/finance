@@ -87,7 +87,7 @@ export default function ReportsPage() {
     }
   };
 
-  // Build chart data from response (flexible structure)
+  // Construire les données du graphique à partir de la réponse (structure flexible)
   const chartData = Array.isArray(data) ? data : (data?.data || data?.transactions || []);
 
   const totalIncome   = chartData.reduce((s, d) => s + (parseFloat(d.income  || d.total_income  || 0)), 0);

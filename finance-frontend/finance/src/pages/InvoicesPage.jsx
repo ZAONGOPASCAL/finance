@@ -218,7 +218,7 @@ export default function InvoicesPage() {
         </Table>
       </Card>
 
-      {/* Form modal */}
+      {/* Fenêtre de saisie */}
       <Modal open={modal} onClose={() => setModal(false)}
         title={editItem ? 'Modifier la facture' : 'Nouvelle facture'}>
         <form onSubmit={handleSave}>
@@ -251,7 +251,7 @@ export default function InvoicesPage() {
         </form>
       </Modal>
 
-      {/* File upload modal */}
+      {/* Fenêtre de téléchargement de fichier */}
       <Modal open={!!fileModal} onClose={() => setFileModal(null)} title="Joindre un fichier" size="sm">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <input type="file" accept=".jpg,.jpeg,.png,.pdf"

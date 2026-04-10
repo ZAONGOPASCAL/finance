@@ -19,7 +19,7 @@ api.interceptors.response.use(
 
 export default api;
 
-// Dashboard
+// Tableau de bord
 export const dashboardService = {
   getSummary: () => api.get('/dashboard'),
   getCashFlow: () => api.get('/dashboard/cash-flow'),
@@ -47,7 +47,7 @@ export const transactionService = {
   },
 };
 
-// Categories
+// Catégories
 export const categoryService = {
   getAll: () => api.get('/categories'),
   getById: (id) => api.get(`/categories/${id}`),
@@ -57,7 +57,7 @@ export const categoryService = {
   getBudgetStatus: (id) => api.get(`/categories/${id}/budget-status`),
 };
 
-// Debts
+// Dettes
 export const debtService = {
   getAll: (params) => api.get('/debts', { params }),
   getById: (id) => api.get(`/debts/${id}`),
@@ -69,7 +69,7 @@ export const debtService = {
   sendReminder: (id) => api.post(`/debts/${id}/send-reminder`),
 };
 
-// Invoices
+// Factures
 export const invoiceService = {
   getAll: (params) => api.get('/invoices', { params }),
   getById: (id) => api.get(`/invoices/${id}`),
@@ -87,7 +87,7 @@ export const invoiceService = {
   getUpcomingDue: () => api.get('/invoices/upcoming/due'),
 };
 
-// Reports
+// Rapports
 export const reportService = {
   getDaily: (params) => api.get('/reports/daily', { params }),
   getMonthly: (params) => api.get('/reports/monthly', { params }),
@@ -97,7 +97,7 @@ export const reportService = {
   exportExcel: (params) => api.get('/reports/export/excel', { params, responseType: 'blob' }),
 };
 
-// Alerts
+// Alertes
 export const alertService = {
   getAll: () => api.get('/alerts'),
   markAsRead: (id) => api.patch(`/alerts/${id}/read`),

@@ -194,7 +194,7 @@ export default function TransactionsPage() {
         </Table>
       </Card>
 
-      {/* Form modal */}
+      {/* Fenêtre de saisie */}
       <Modal open={modal} onClose={() => setModal(false)}
         title={editItem ? 'Modifier la transaction' : 'Nouvelle transaction'}>
         <form onSubmit={handleSave}>
@@ -235,7 +235,7 @@ export default function TransactionsPage() {
         </form>
       </Modal>
 
-      {/* Receipt upload modal */}
+      {/* Fenêtre de téléchargement du reçu */}
       <Modal open={!!receiptModal} onClose={() => setReceiptModal(null)} title="Télécharger le reçu" size="sm">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <input type="file" accept=".jpg,.jpeg,.png,.pdf"
@@ -250,7 +250,7 @@ export default function TransactionsPage() {
         </div>
       </Modal>
 
-      {/* Delete confirm */}
+      {/* Confirmation de suppression */}
       <ConfirmDialog open={!!deleteId} onClose={() => setDeleteId(null)}
         onConfirm={handleDelete} loading={deleting}
         message="Supprimer cette transaction définitivement ?" />
