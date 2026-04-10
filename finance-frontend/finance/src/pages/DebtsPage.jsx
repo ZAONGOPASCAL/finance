@@ -223,7 +223,7 @@ export default function DebtsPage() {
           <div className="form-grid form-grid--2">
             <Input label="Titre" value={form.title}
               onChange={e => setForm(p => ({ ...p, title: e.target.value }))}
-              placeholder="Ex: Fournisseur ABC" required style={{ gridColumn: '1/-1' }} />
+              placeholder="Ex: Fournisseur FasoCommerce" required style={{ gridColumn: '1/-1' }} />
             <Input label="Montant total" type="number" step="0.01" min="0"
               value={form.amount} onChange={e => setForm(p => ({ ...p, amount: e.target.value }))} required />
             <Input label="Montant restant" type="number" step="0.01" min="0"

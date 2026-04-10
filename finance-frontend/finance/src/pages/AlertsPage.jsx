@@ -46,7 +46,7 @@ export default function AlertsPage() {
     setLoading(true);
     try {
       const res = await alertService.getAll();
-      setAlerts(res.data || []);
+      setAlerts(res.data?.data || []);
     } catch {
       setError('Erreur de chargement des alertes');
     } finally {

@@ -79,7 +79,10 @@ export default function InvoicesPage() {
       setModal(false);
       loadData();
     } catch (err) {
-      showToast(err.response?.data?.message || 'Erreur', 'error');
+      const serverErrors = err.response?.data?.errors;
+      const message = err.response?.data?.message ||
+        (serverErrors ? Object.values(serverErrors).flat().join(' ') : 'Erreur');
+      showToast(message, 'error');
     } finally {
       setSaving(false);
     }
@@ -222,7 +225,7 @@ export default function InvoicesPage() {
           <div className="form-grid form-grid--2">
             <Input label="Numéro de facture" value={form.invoice_number}
               onChange={e => setForm(p => ({ ...p, invoice_number: e.target.value }))}
-              placeholder="FAC-2025-001" required style={{ gridColumn: '1/-1' }} />
+              placeholder="FAC-OUAGA-001" required style={{ gridColumn: '1/-1' }} />
             <Input label="Montant" type="number" step="0.01" min="0"
               value={form.amount} onChange={e => setForm(p => ({ ...p, amount: e.target.value }))} required />
             <Select label="Statut" value={form.status}

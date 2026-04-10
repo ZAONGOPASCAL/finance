@@ -209,7 +209,7 @@ export default function TransactionsPage() {
               placeholder="0" required />
             <Input label="Description" value={form.description}
               onChange={e => setForm(p => ({ ...p, description: e.target.value }))}
-              placeholder="Ex: Vente client..." required style={{ gridColumn: '1/-1' }} />
+              placeholder="Ex: Vente de beurre de karité..." required style={{ gridColumn: '1/-1' }} />
             <Select label="Catégorie" value={form.category_id}
               onChange={e => setForm(p => ({ ...p, category_id: e.target.value }))} required>
               <option value="">— Choisir —</option>

@@ -45,7 +45,7 @@ export default function LoginPage() {
             name="email"
             value={form.email}
             onChange={handleChange}
-            placeholder="votre@email.com"
+            placeholder="awa.ouedraogo@example.bf"
             required
           />
           <Input

@@ -7,7 +7,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // 🔄 Vérifier utilisateur connecté
+  // Vérifier utilisateur connecté
   useEffect(() => {
     const token = localStorage.getItem('finance_token');
     console.log('Token dans localStorage:', token ? 'présent' : 'absent');
@@ -16,7 +16,7 @@ export function AuthProvider({ children }) {
       api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
       console.log('Envoi requête /me avec token');
 
-      api.get('/me') // ✅ Laravel
+      api.get('/me')
         .then(res => {
           console.log('Réponse /me succès:', res.data);
           setUser(res.data.data);
@@ -34,11 +34,11 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  // 🔐 LOGIN
+  // LOGIN
   const login = useCallback(async (email, password) => {
     try {
       console.log('Tentative de connexion avec:', email);
-      const res = await api.post('/login', { email, password }); // ✅ Laravel
+      const res = await api.post('/login', { email, password });
       console.log('Réponse login:', res.data);
 
       const token = res.data.data?.token;
@@ -50,7 +50,7 @@ export function AuthProvider({ children }) {
       localStorage.setItem('finance_token', token);
       api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
-      // 🔥 récupérer user après login
+      // récupérer user après login
       const userRes = await api.get('/me');
       console.log('Réponse /me:', userRes.data);
       setUser(userRes.data.data);
@@ -63,9 +63,9 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  // 📝 REGISTER
+  // REGISTER
   const register = useCallback(async (data) => {
-    const res = await api.post('/register', data); // ✅ Laravel
+    const res = await api.post('/register', data);
 
     const token = res.data.data?.token;
 
@@ -78,10 +78,10 @@ export function AuthProvider({ children }) {
     return userRes.data.data;
   }, []);
 
-  // 🔓 LOGOUT
+  // LOGOUT
   const logout = useCallback(async () => {
     try {
-      await api.post('/logout'); // ✅ Laravel
+      await api.post('/logout');
     } catch {}
 
     localStorage.removeItem('finance_token');

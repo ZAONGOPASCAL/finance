@@ -52,11 +52,11 @@ export default function RegisterPage() {
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <Input label="Nom complet" name="name" value={form.name}
-            onChange={handleChange} placeholder="Jean Dupont" required />
+            onChange={handleChange} placeholder="Awa Ouédraogo" required />
           <Input label="Entreprise" name="company_name" value={form.company_name}
-            onChange={handleChange} placeholder="Ma société SARL" />
+            onChange={handleChange} placeholder="FasoTech SARL" />
           <Input label="Email" type="email" name="email" value={form.email}
-            onChange={handleChange} placeholder="votre@email.com" required />
+            onChange={handleChange} placeholder="awa.ouedraogo@example.bf" required />
           <Input label="Mot de passe" type="password" name="password"
             value={form.password} onChange={handleChange} placeholder="••••••••" required />
           <Input label="Confirmer le mot de passe" type="password"
