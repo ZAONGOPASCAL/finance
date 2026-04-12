@@ -1,11 +1,18 @@
 # Finance App
 
-Application de gestion financière avec API Laravel et frontend React.
+Application de gestion financière full-stack avec API Laravel et frontend React.
 
 ## Structure du projet
 
-- `Web3-API/` : API backend Laravel
-- `finance-frontend/finance/` : Application frontend React
+- `Web3-API/` : backend Laravel
+- `finance-frontend/finance/` : frontend React/Vite
+
+## Prérequis
+
+- PHP 8.1+
+- Composer
+- Node.js 20+
+- npm
 
 ## Installation
 
@@ -16,9 +23,8 @@ cd Web3-API
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate
-php artisan db:seed
-php artisan serve
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8000
 ```
 
 ### Frontend (React)
@@ -26,81 +32,83 @@ php artisan serve
 ```bash
 cd finance-frontend/finance
 npm install
+cp .env.example .env
+# Vérifier que VITE_API_URL pointe vers le backend
+# VITE_API_URL=http://127.0.0.1:8000/api
 npm run dev
 ```
 
-## Utilisation
-
-1. Démarrer le backend :
-
-```bash
-cd Web3-API
-php artisan serve --host=127.0.0.1 --port=8000
-```
-
-2. Démarrer le frontend :
+### Lancer backend + frontend ensemble
 
 ```bash
 cd finance-frontend/finance
 npm install
-npm run dev
+npm run start:all
 ```
 
-3. Accéder à l'application : `http://localhost:3000`
+## Utilisation
 
-> Le frontend consulte l'API à `http://127.0.0.1:8000/api` et utilise l'authentification token.
+- Ouvrir le frontend : `http://localhost:3000`
+- Le frontend communique avec l'API à `http://127.0.0.1:8000/api`
+- L'authentification utilise des tokens Bearer fournis par Laravel Sanctum
 
 ## Fonctionnalités
 
-- Authentification utilisateur
-- Gestion des transactions (revenus/dépenses)
-- Catégories personnalisables
-- Tableau de bord avec statistiques
-- Gestion des dettes et factures
+- Authentification / inscription
+- Tableau de bord financier
+- Gestion des transactions, dettes, factures et catégories
 - Alertes et rapports
-- Rapports financiers et export
-- Création / mise à jour / suppression des dettes
+- Design sombre avec DaisyUI et Tailwind
 
 ## Technologies
 
-- **Backend** : Laravel 11, Sanctum, SQLite
-- **Frontend** : React 18, Vite, Axios, Recharts
-- **Styling** : CSS personnalisé
+- **Backend** : Laravel, Sanctum
+- **Frontend** : React, Vite, Axios, Recharts
+- **UI** : Tailwind CSS, DaisyUI
+
+## Commandes utiles
+
+```bash
+cd finance-frontend/finance
+npm run dev
+npm run build
+npm run preview
+```
 
 ## API Endpoints
 
 ### Authentification
-- `POST /api/login` - Connexion
-- `POST /api/register` - Inscription
-- `POST /api/logout` - Déconnexion
-- `GET /api/me` - Informations utilisateur
+- `POST /api/login`
+- `POST /api/register`
+- `POST /api/logout`
+- `GET /api/me`
 
 ### Transactions
-- `GET /api/transactions` - Liste des transactions
-- `POST /api/transactions` - Créer une transaction
-- `PUT /api/transactions/{id}` - Modifier une transaction
-- `DELETE /api/transactions/{id}` - Supprimer une transaction
+- `GET /api/transactions`
+- `POST /api/transactions`
+- `PUT /api/transactions/{id}`
+- `DELETE /api/transactions/{id}`
 
 ### Dettes
-- `GET /api/debts` - Liste des dettes
-- `POST /api/debts` - Créer une dette
-- `PUT /api/debts/{id}` - Mettre à jour une dette
-- `DELETE /api/debts/{id}` - Supprimer une dette
+- `GET /api/debts`
+- `POST /api/debts`
+- `PUT /api/debts/{id}`
+- `DELETE /api/debts/{id}`
 
 ### Factures
-- `GET /api/invoices` - Liste des factures
-- `POST /api/invoices` - Créer une facture
-- `PUT /api/invoices/{id}` - Mettre à jour une facture
-- `DELETE /api/invoices/{id}` - Supprimer une facture
+- `GET /api/invoices`
+- `POST /api/invoices`
+- `PUT /api/invoices/{id}`
+- `DELETE /api/invoices/{id}`
 
 ### Catégories
-- `GET /api/categories` - Liste des catégories
-- `POST /api/categories` - Créer une catégorie
+- `GET /api/categories`
+- `POST /api/categories`
 
 ### Dashboard
-- `GET /api/dashboard` - Statistiques générales
-- `GET /api/dashboard/cash-flow` - Flux de trésorerie
-- `GET /api/dashboard/recent-transactions` - Transactions récentes
+- `GET /api/dashboard`
+- `GET /api/dashboard/cash-flow`
+- `GET /api/dashboard/recent-transactions`
 
 ## Licence
 

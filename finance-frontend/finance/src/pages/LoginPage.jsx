@@ -20,7 +20,12 @@ export default function LoginPage() {
     try {
       await login(form.email, form.password);
     } catch (err) {
-      setError(err.response?.data?.message || 'Email ou mot de passe incorrect');
+      const errors = err.response?.data?.errors;
+      if (errors) {
+        setError(Object.values(errors).flat().join(' '));
+      } else {
+        setError(err.response?.data?.message || 'Email ou mot de passe incorrect');
+      }
     } finally {
       setLoading(false);
     }

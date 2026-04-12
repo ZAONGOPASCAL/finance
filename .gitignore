@@ -15,9 +15,12 @@ yarn-error.log
 .env.production
 
 # React
+node_modules/
 /node_modules/
 /build/
+dist/
 /dist/
+**/dist/
 .env.local
 .env.development.local
 .env.test.local

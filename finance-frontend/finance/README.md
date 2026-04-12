@@ -9,6 +9,7 @@ Application de gestion financière construite avec React + Vite.
 - **Axios** pour les appels API
 - **Recharts** pour les graphiques
 - **Lucide React** pour les icônes
+- **Tailwind CSS** et **DaisyUI** pour le design
 - **Vite** comme bundler
 
 ## Architecture
@@ -33,20 +34,36 @@ src/
 ## Installation
 
 ```bash
-# Cloner et entrer dans le dossier
-cd finance
-
-# Copier le fichier d'environnement
-cp .env.example .env
-
-# Configurer l'URL de l'API Laravel dans .env
-VITE_API_URL=http://localhost:8000/api
-
-# Installer les dépendances
+cd finance-frontend/finance
 npm install
+cp .env.example .env
+```
 
-# Lancer le serveur de développement
+## Configuration
+
+Dans `finance-frontend/finance/.env`, vérifiez la variable :
+
+```env
+VITE_API_URL=http://127.0.0.1:8000/api
+```
+
+## Lancer le projet
+
+```bash
 npm run dev
+```
+
+### Lancer backend + frontend ensemble
+
+```bash
+npm run start:all
+```
+
+## Commandes utiles
+
+```bash
+npm run build
+npm run preview
 ```
 
 ## Pages disponibles
@@ -65,5 +82,5 @@ npm run dev
 
 ## Connexion à l'API Laravel
 
-L'app utilise Laravel Sanctum pour l'authentification via token Bearer.
-Assurez-vous que votre backend Laravel autorise les requêtes CORS depuis `http://localhost:3000`.
+L'application utilise Laravel Sanctum pour l'authentification par token Bearer.
+Assurez-vous que le backend accepte les requêtes CORS depuis `http://localhost:3000`.

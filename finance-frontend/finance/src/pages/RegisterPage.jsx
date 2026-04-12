@@ -54,7 +54,7 @@ export default function RegisterPage() {
           <Input label="Nom complet" name="name" value={form.name}
             onChange={handleChange} placeholder="Awa Ouédraogo" required />
           <Input label="Entreprise" name="company_name" value={form.company_name}
-            onChange={handleChange} placeholder="FasoTech SARL" />
+            onChange={handleChange} placeholder="FasoTech SARL" required />
           <Input label="Email" type="email" name="email" value={form.email}
             onChange={handleChange} placeholder="awa.ouedraogo@example.bf" required />
           <Input label="Mot de passe" type="password" name="password"

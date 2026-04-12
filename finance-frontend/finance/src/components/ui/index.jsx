@@ -2,13 +2,27 @@ import { cn } from '../../utils/helpers';
 import { Loader2, AlertCircle, Search } from 'lucide-react';
 
 // ── Button ───────────────────────────────────────
+const buttonVariants = {
+  primary: 'btn-primary',
+  secondary: 'btn-secondary',
+  ghost: 'btn-ghost',
+  danger: 'btn-error',
+  success: 'btn-success',
+};
+
+const buttonSizes = {
+  sm: 'btn-sm',
+  md: 'btn-md',
+  lg: 'btn-lg',
+};
+
 export function Button({
   children, variant = 'primary', size = 'md',
   className, loading, icon, ...props
 }) {
   return (
     <button
-      className={cn('btn', `btn--${variant}`, `btn--${size}`, className)}
+      className={cn('btn', buttonVariants[variant], buttonSizes[size], className)}
       disabled={loading || props.disabled}
       {...props}
     >

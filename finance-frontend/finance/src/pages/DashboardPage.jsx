@@ -71,37 +71,46 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Tableau de bord"
-        subtitle={`Aperçu financier — ${new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}`}
-      />
+      <div className="dashboard-hero">
+        <div className="dashboard-hero__panel">
+          <PageHeader
+            title="Tableau de bord"
+            subtitle={`Aperçu financier — ${new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}`}
+          />
+          <p className="dashboard-hero__subtext">
+            Visualisez l’évolution de vos recettes et dépenses dans un espace plus vivant, avec des données à portée de main et un style résolument moderne.
+          </p>
+        </div>
 
-      {/* KPI Cards */}
-      <div className="stats-grid">
-        <StatCard
-          label="Trésorerie actuelle"
-          value={formatCurrency(summary?.cash_balance)}
-          icon={<Wallet size={18} />}
-          color={summary?.cash_balance >= 0 ? 'default' : 'danger'}
-        />
-        <StatCard
-          label="Revenus du mois"
-          value={formatCurrency(summary?.monthly_income)}
-          icon={<TrendingUp size={18} />}
-          color="success"
-        />
-        <StatCard
-          label="Dépenses du mois"
-          value={formatCurrency(summary?.monthly_expenses)}
-          icon={<TrendingDown size={18} />}
-          color="danger"
-        />
-        <StatCard
-          label="Bénéfice net"
-          value={formatCurrency(summary?.monthly_profit)}
-          icon={<BarChart2 size={18} />}
-          color={summary?.monthly_profit >= 0 ? 'success' : 'danger'}
-        />
+        <div className="dashboard-hero__grid">
+          <StatCard
+            label="Trésorerie actuelle"
+            value={formatCurrency(summary?.cash_balance)}
+            icon={<Wallet size={18} />}
+            color={summary?.cash_balance >= 0 ? 'default' : 'danger'}
+          />
+          <StatCard
+            label="Revenus du mois"
+            value={formatCurrency(summary?.monthly_income)}
+            icon={<TrendingUp size={18} />}
+            color="success"
+          />
+          <StatCard
+            label="Dépenses du mois"
+            value={formatCurrency(summary?.monthly_expenses)}
+            icon={<TrendingDown size={18} />}
+            color="danger"
+          />
+          <StatCard
+            label="Bénéfice net"
+            value={formatCurrency(summary?.monthly_profit)}
+            icon={<BarChart2 size={18} />}
+            color={summary?.monthly_profit >= 0 ? 'success' : 'danger'}
+          />
+        </div>
+      </div>
+
+      <div className="dashboard-metric-grid">
         <StatCard
           label="À recevoir"
           value={formatCurrency(summary?.receivables)}
@@ -116,13 +125,8 @@ export default function DashboardPage() {
         />
       </div>
 
-      {/* Alerts badge */}
       {summary?.unread_alerts > 0 && (
-        <div style={{
-          display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24,
-          background: 'var(--warning-soft)', border: '1px solid rgba(251,191,36,0.2)',
-          borderRadius: 10, padding: '12px 16px', color: 'var(--warning)', fontSize: '0.875rem'
-        }}>
+        <div className="dashboard-alerts">
           <AlertTriangle size={16} />
           Vous avez <strong>{summary.unread_alerts} alerte(s)</strong> non lue(s)
         </div>
@@ -132,7 +136,7 @@ export default function DashboardPage() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}
            className="charts-row">
         {/* Cash flow chart */}
-        <Card>
+        <Card className="dashboard-panel">
           <p className="section-title">Flux de trésorerie (6 mois)</p>
           <div className="chart-wrap" style={{ height: 240 }}>
             <ResponsiveContainer>
@@ -158,7 +162,7 @@ export default function DashboardPage() {
         </Card>
 
         {/* Expenses by category */}
-        <Card>
+        <Card className="dashboard-panel">
           <p className="section-title">Dépenses par catégorie</p>
           {expenses.length > 0 ? (
             <div className="chart-wrap" style={{ height: 240 }}>
